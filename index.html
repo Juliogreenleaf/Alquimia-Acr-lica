@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2B3FA0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Alquimia Acrílica</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Alquimia">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF0EC;--ink:#1D2126;--mut:#5E656D;--card:#FAFBF9;--line:#D5D9D2;--acc:#2B3FA0;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171B;--ink:#E9ECEF;--mut:#9AA2AB;--card:#1D2127;--line:#2E343B;--acc:#8396FF;--on:#10131A}}
+:root[data-theme="dark"]{--bg:#14171B;--ink:#E9ECEF;--mut:#9AA2AB;--card:#1D2127;--line:#2E343B;--acc:#8396FF;--on:#10131A}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:22px 16px 40px}
+h1{font:800 clamp(2.2rem,9vw,3.2rem)/.95 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 20px;max-width:34ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;margin-bottom:16px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;text-align:center;color:var(--mut);transition:border-color .2s}
+.drop:hover,.drop:focus-within{border-color:var(--acc)}
+.drop strong{font:600 1.15rem "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink)}
+.drop.mini{min-height:0;flex-direction:row;padding:8px 12px;margin-top:10px;border-style:solid;border-radius:999px;width:max-content}
+.drop.mini strong{font-size:.95rem}
+.drop.mini small{display:none}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.src{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.src.mini .drop{min-height:0;flex-direction:row;padding:8px 12px;border-style:solid;border-radius:999px}
+.src.mini small{display:none}
+canvas{margin-top:10px;width:100%;border-radius:14px;display:block;touch-action:manipulation;cursor:crosshair}
+.m{color:var(--mut);font-size:.88rem;margin:8px 2px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips span{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.row{display:flex;gap:10px;align-items:center;margin-top:12px}
+.row label{color:var(--mut);font-size:.9rem}
+input[type=color]{width:48px;height:44px;border:1px solid var(--line);border-radius:12px;background:none;padding:3px;cursor:pointer}
+input[type=text]{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+button{background:var(--acc);color:var(--on);border:0;border-radius:12px;padding:12px 18px;font:600 1rem "Bricolage Grotesque",system-ui,sans-serif;cursor:pointer}
+button:focus-visible,.drop:focus-within,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.knife{position:relative;height:150px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.half{position:absolute;inset:0}
+#mix{clip-path:polygon(56% 0,100% 0,100% 100%,40% 100%)}
+.l{position:absolute;bottom:10px;padding:3px 10px;border-radius:999px;background:var(--card);color:var(--ink);font-size:.8rem}
+.l.a{left:10px}.l.b{right:10px}
+.l em{font-style:normal;color:var(--mut)}
+.rec{padding:16px 2px 6px;border-top:1px solid var(--line);margin-top:14px}
+.rec:first-of-type{}
+.rec h3{margin:0 0 10px;font:600 1.1rem "Bricolage Grotesque",system-ui,sans-serif;display:flex;gap:10px;align-items:baseline}
+.rec h3 small{font:400 .8rem system-ui,sans-serif;color:var(--mut)}
+.blobs{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:flex-end}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:92px;text-align:center}
+figure i{display:flex;align-items:center;justify-content:center;border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:inset 0 -5px 10px rgba(0,0,0,.18),0 1px 0 var(--line)}
+figure b{font:800 1.15rem "Bricolage Grotesque",system-ui,sans-serif}
+figcaption{font-size:.75rem;line-height:1.2;color:var(--mut)}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.dot{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);flex:none}
+.it{flex:1;min-width:0}.it b{display:block}.it small{color:var(--mut);display:block;font-size:.8rem;line-height:1.3}
+.del,.sec{background:none;color:var(--mut);border:1px solid var(--line);padding:8px 12px;font:600 .85rem system-ui,sans-serif;border-radius:12px;cursor:pointer}
+label.sec{display:inline-block}
+#lib h2{font:800 1.4rem "Bricolage Grotesque",system-ui,sans-serif;margin:4px 2px 6px}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 6px 20px rgba(0,0,0,.28);z-index:5;border-radius:999px;padding:12px 22px}
+main{padding-bottom:96px}
+#lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:8px}
+.th{display:flex;flex-direction:column;gap:4px}
+.th b{font-size:.95rem}.th small{color:var(--mut);font-size:.75rem;line-height:1.3}
+.pic{position:relative;aspect-ratio:1;width:100%;padding:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.sw2{position:absolute;left:0;right:0;bottom:0;height:34%;display:flex}
+.sw2.full{height:100%}
+.sw2 i{flex:1}
+.th .del{align-self:flex-start;margin-top:4px}
+select{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+summary{cursor:pointer;margin-top:12px;font-weight:600}
+#tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 12px;margin:8px 0}
+.tb{display:flex;gap:8px;align-items:center;padding:6px 0;font-size:.9rem}
+.tb input{width:18px;height:18px;flex:none}
+.tb i{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);flex:none}
+.cw{position:relative}
+#sel{position:absolute;border:2px dashed var(--acc);background:rgba(120,140,255,.18);pointer-events:none}
+.sec.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+#sz{flex:none;width:auto}
+.chips span{position:relative}
+.cx{position:absolute;top:-8px;right:-8px;width:22px;height:22px;padding:0;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px/22px system-ui,sans-serif;border:2px solid var(--card)}
+#cl{margin-top:10px}
+.chips{gap:12px}
+.chips span{width:42px;height:42px}
+.chips span.sel{box-shadow:0 0 0 3px var(--acc)}
+#tools{flex-wrap:wrap}
+.szl{flex:1 1 100%;display:flex;align-items:center;gap:10px;color:var(--mut);font-size:.9rem}
+#sz{flex:1;min-width:0;appearance:none;-webkit-appearance:none;padding:11px 40px 11px 14px;border:1.5px solid var(--acc);border-radius:12px;color:var(--ink);font:600 .95rem system-ui,sans-serif;cursor:pointer;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center}
+</style>
+</head>
+<body>
+<main>
+<h1>Alquimia Acrílica</h1>
+<p class="sub">Toca un color de tu foto y te digo qué tubos mezclar.</p>
+
+<div class="card" id="pal">
+  <div class="row" style="margin-top:0"><label for="br">Marca</label><select id="br"></select></div>
+  <details><summary>Mis tubos (<span id="cnt"></span>)</summary>
+    <div id="tl"></div>
+    <p class="m">Listas aproximadas según los pigmentos habituales de cada gama. Desmarca los tubos que no tengas o añade los tuyos.</p>
+    <div class="row"><input id="cc" type="color" value="#808080" aria-label="Color del tubo"><input id="cn" type="text" placeholder="Nombre del tubo propio"><button class="sec" id="ca">Añadir</button></div>
+    <div class="row"><button class="sec" id="cd">Quitar mis tubos añadidos</button></div>
+  </details>
+</div>
+
+<div class="card">
+  <div class="src" id="dz"><label class="drop"><input id="f2" type="file" accept="image/*" capture="environment"><strong>Hacer foto</strong><small>Abre la cámara</small></label><label class="drop"><input id="f" type="file" accept="image/*"><strong>Galería</strong><small>Elegir una foto</small></label></div>
+  <div class="cw"><canvas id="cv" width="10" height="10" hidden></canvas><div id="sel" hidden></div></div>
+  <div class="row" id="tools" hidden><button class="sec on" id="mp">Elegir color</button><button class="sec" id="mc">Recortar</button><button class="sec" id="mr">Restaurar</button><label class="szl">Tamaño de la muestra<select id="sz"><option value="1">Punto (1 píxel exacto)</option><option value="4" selected>Zona pequeña (media cercana)</option><option value="12">Zona grande (media amplia)</option></select></label></div>
+  <p class="m" id="hint" hidden>Toca la foto para muestrear el color.</p>
+  <div class="chips" id="ch"></div>
+  <div class="row"><button class="sec" id="cs" hidden>Borrar la seleccionada</button><button class="sec" id="cl" hidden>Borrar todas</button></div>
+  <div class="row">
+    <input id="pk" type="color" value="#b5b0a9" aria-label="Elegir color">
+    <input id="hx" type="text" value="#b5b0a9" aria-label="Código HEX">
+    <button id="go">Mezclar</button>
+  </div>
+</div>
+
+<div class="card" id="out" hidden>
+  <div class="knife">
+    <div class="half" id="tg"></div><div class="half" id="mix"></div>
+    <span class="l a">Objetivo <em id="tghex"></em></span><span class="l b">Mezcla <em id="mixhex"></em></span>
+  </div>
+  <div id="recs"></div>
+  <div class="row"><input id="nm" type="text" placeholder="Nombre (ej. Gris manta)" aria-label="Nombre del color"><button id="sv">Guardar</button></div>
+  <p class="m">Los porcentajes son por volumen de pintura y suman 100. Es un cálculo aproximado: prueba en papel y mezcla un punto más claro, porque el acrílico oscurece al secar.</p>
+</div>
+<div class="card" id="lib"><h2>Mis colores</h2><div id="lst"></div><p class="m" id="emp">Aún no has guardado ninguno. Haz una mezcla y pulsa Guardar.</p><div class="row"><button class="sec" id="ex">Exportar copia</button><label class="sec">Importar copia<input id="im" type="file" accept="application/json,.json"></label></div></div>
+</main>
+<button id="fab" class="fab" hidden>Nueva mezcla</button>
+<script>
+let P=[
+["Blanco de titanio (105)","#F4F2EE",1],
+["Ultramar (504)","#1F2A7A",2.2],
+["Sombra natural (408)","#4A3A2A",1.5],
+["Sombra tostada (409)","#3B2418",1.6],
+["Siena tostada (411)","#8A3A1F",1.5],
+["Siena natural (234)","#B0782F",1.3],
+["Ocre amarillo (227)","#C28A2B",1.2],
+["Amarillo primario (275)","#F2C80F",1.3],
+["Magenta primario (369)","#B0185A",2],
+["Cian primario (572)","#0083B8",2.2],
+["Negro óxido (735)","#1A1917",3]
+];
+const hex2=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+const unl=v=>{v=Math.max(0,Math.min(1,v));return Math.round(255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055))};
+const L=P.map(p=>hex2(p[1]).map(lin));
+let LN=L.map(c=>c.map(v=>Math.log(Math.max(v,.004))));
+function lab(c){
+  const[r,g,b]=c;
+  let x=(.4124*r+.3576*g+.1805*b)/.9505,y=.2126*r+.7152*g+.0722*b,z=(.0193*r+.1192*g+.9505*b)/1.089;
+  const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+  return[116*f(y)-16,500*(f(x)-f(y)),200*(f(y)-f(z))];
+}
+function mix(parts){ // geometric mean ponderada por fuerza tintórea
+  let W=0,s=[0,0,0];
+  for(const[i,n]of parts){const w=n*P[i][2];W+=w;for(let k=0;k<3;k++)s[k]+=w*LN[i][k];}
+  return s.map(v=>Math.exp(v/W));
+}
+function de(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])}
+function gcd(a,b){return b?gcd(b,a%b):a}
+function solve(hex){
+  const tl=lab(hex2(hex).map(lin)),N=20,best={};
+  const np=P.length;
+  const test=(idx,ns)=>{
+    const w=N-ns.reduce((a,b)=>a+b,0);
+    if(w<0)return;
+    const parts=idx.map((i,j)=>[i,ns[j]]);
+    if(w>0)parts.push([0,w]);
+    const e=de(lab(mix(parts)),tl),key=idx.join();
+    if(!best[key]||e<best[key].e)best[key]={e,parts};
+  };
+  const cand=pick(tl);for(const a of cand){
+    for(let x=1;x<=N;x++)test([a],[x]);
+    for(const b of cand.filter(v=>v>a)){
+      for(let x=1;x<N;x++)for(let y=1;x+y<=N;y++)test([a,b],[x,y]);
+      for(const c of cand.filter(v=>v>b))
+        for(let x=1;x<N-1;x++)for(let y=1;x+y<N;y++)for(let z=1;x+y+z<=N;z++)test([a,b,c],[x,y,z]);
+    }
+  }
+  return Object.values(best).sort((a,b)=>a.e-b.e).slice(0,3).map(r=>{
+    let g=r.parts.reduce((a,p)=>gcd(a,p[1]),0);
+    return{e:r.e,parts:r.parts.map(p=>[p[0],p[1]/g]).sort((a,b)=>b[1]-a[1]),rgb:mix(r.parts)};
+  });
+}
+const $=id=>document.getElementById(id);
+const toHex=c=>"#"+c.map(v=>unl(v).toString(16).padStart(2,"0")).join("");
+function run(){
+  let h=$("hx").value.trim();
+  if(!/^#[0-9a-f]{6}$/i.test(h)){if(/^[0-9a-f]{6}$/i.test(h))h="#"+h;else return;}
+  $("pk").value=h;$("hx").value=h;
+  $("tg").style.background=h;$("tghex").textContent=h;
+  if(P.length<2){$("recs").textContent="Marca al menos un tubo además del blanco.";$("out").hidden=false;return}
+  const res=solve(h);cur={brand:ps.brand,hex:h,crop:crop,mix:null,parts:(q=>res[0].parts.map((p,i)=>[P[p[0]][0],q[i]]))(pc(res[0].parts.map(p=>p[1])))};
+  $("recs").textContent="";
+  res.forEach((r,i)=>{
+    const d=document.createElement("section");d.className="rec";
+    const h3=document.createElement("h3");h3.textContent=i?"Alternativa "+i:"Mejor mezcla";
+    const e=document.createElement("small");e.textContent="desvío "+r.e.toFixed(1);h3.appendChild(e);d.appendChild(h3);
+    const bl=document.createElement("div");bl.className="blobs";
+    const mx=Math.max(...r.parts.map(p=>p[1])),pr=pc(r.parts.map(p=>p[1]));
+    r.parts.forEach((p,pi)=>{
+      const f=document.createElement("figure"),o=document.createElement("i"),n=document.createElement("b"),c=document.createElement("figcaption");
+      const sz=38+44*Math.sqrt(p[1]/mx),q=hex2(P[p[0]][1]);
+      o.style.width=o.style.height=sz+"px";o.style.background=P[p[0]][1];
+      o.style.color=(q[0]*.3+q[1]*.59+q[2]*.11)>150?"#1b1b1b":"#fff";
+      n.textContent=pr[pi]+"%";o.appendChild(n);c.textContent=P[p[0]][0];
+      f.appendChild(o);f.appendChild(c);bl.appendChild(f);
+    });
+    d.appendChild(bl);
+    if(i===0){const c=toHex(r.rgb);cur.mix=c;$("mix").style.background=c;$("mixhex").textContent=c;}
+    $("recs").appendChild(d);
+  });
+  $("out").hidden=false;$("fab").hidden=false;
+}
+const cv=$("cv"),cx=cv.getContext("2d",{willReadFrequently:true});
+["f","f2"].forEach(id=>$(id).addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    big=img;view={x:0,y:0,w:img.width,h:img.height};draw();cv.hidden=false;$("dz").classList.add("mini");$("hint").hidden=false;$("tools").hidden=false;$("fab").hidden=false;URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+}));
+const chips=[];
+cv.addEventListener("click",e=>{if(mode!=="pick"||justC)return;
+  const r=cv.getBoundingClientRect(),x=Math.round((e.clientX-r.left)*cv.width/r.width),y=Math.round((e.clientY-r.top)*cv.height/r.height);
+  const k=+$("sz").value,x0=Math.max(0,x-k),y0=Math.max(0,y-k),w=Math.min(cv.width-x0,2*k+1),h=Math.min(cv.height-y0,2*k+1);
+  const d=cx.getImageData(x0,y0,w,h).data;let s=[0,0,0],n=0;
+  for(let i=0;i<d.length;i+=4){s[0]+=d[i];s[1]+=d[i+1];s[2]+=d[i+2];n++}
+  const hex="#"+s.map(v=>Math.round(v/n).toString(16).padStart(2,"0")).join("");
+  const cs=Math.round(Math.min(cv.width,cv.height)*.18),sx=Math.max(0,Math.min(cv.width-cs,x-cs/2)),sy=Math.max(0,Math.min(cv.height-cs,y-cs/2));
+  const tc=document.createElement("canvas");tc.width=tc.height=96;tc.getContext("2d").drawImage(cv,sx,sy,cs,cs,0,0,96,96);crop=tc.toDataURL("image/jpeg",.7);
+  $("hx").value=hex;
+  if(chips.length<10)chips.push(hex);else{chips.shift();chips.push(hex)}selChip=chips.length-1;
+  drawChips();run();
+});
+function drawChips(){
+  $("ch").textContent="";
+  chips.forEach((c,i)=>{
+    const s=document.createElement("span");s.style.background=c;s.title=c;
+    if(i===selChip)s.className="sel";
+    s.onclick=()=>{selChip=i;crop=null;$("hx").value=c;run();drawChips()};
+    $("ch").appendChild(s);
+  });
+  $("cl").hidden=!chips.length;$("cs").hidden=selChip===null||selChip>=chips.length;
+}
+$("pk").addEventListener("input",e=>{$("hx").value=e.target.value;});
+$("go").addEventListener("click",()=>{crop=null;run()});
+let cur=null,crop=null;const KEY="mezclas:v1";let lib=[];
+try{lib=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){lib=[]}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(lib))}catch(e){}}
+function renderLib(){
+  const l=$("lst");l.textContent="";$("emp").hidden=lib.length>0;
+  lib.forEach(c=>{
+    const k=document.createElement("article");k.className="th";
+    const b=document.createElement("button");b.className="pic";b.setAttribute("aria-label","Abrir "+c.name);
+    if(c.crop){const im=document.createElement("img");im.src=c.crop;im.alt="";b.appendChild(im);}
+    const sw=document.createElement("span");sw.className="sw2"+(c.crop?"":" full");
+    const a=document.createElement("i");a.style.background=c.hex;
+    const m=document.createElement("i");m.style.background=c.mix||c.hex;
+    sw.appendChild(a);sw.appendChild(m);b.appendChild(sw);
+    b.onclick=()=>{crop=null;$("hx").value=c.hex;run();scrollTo({top:0,behavior:"smooth"})};
+    const n=document.createElement("b");n.textContent=c.name;
+    const d=document.createElement("small");d.textContent=(c.brand?c.brand+": ":"")+c.parts.map((p,i)=>pc(c.parts.map(z=>z[1]))[i]+"% "+String(p[0]).replace(/ \(\d+\)/,"")).join(" + ");
+    const x=document.createElement("button");x.className="del";x.textContent="Borrar";
+    x.onclick=()=>{lib=lib.filter(z=>z.id!==c.id);persist();renderLib()};
+    k.appendChild(b);k.appendChild(n);k.appendChild(d);k.appendChild(x);l.appendChild(k);
+  });
+}
+$("sv").onclick=()=>{
+  if(!cur)return;
+  lib.unshift({id:Date.now(),name:$("nm").value.trim()||"Color "+cur.hex,brand:cur.brand,hex:cur.hex,mix:cur.mix,crop:cur.crop,parts:cur.parts});
+  persist();renderLib();$("nm").value="";
+};
+$("ex").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(lib,null,1)],{type:"application/json"}));
+  a.download="mis-colores-amsterdam.json";a.click();
+};
+$("im").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  f.text().then(t=>{
+    const a=JSON.parse(t);
+    if(!Array.isArray(a))return;
+    a.forEach(c=>{if(c&&/^#[0-9a-f]{6}$/i.test(c.hex)&&Array.isArray(c.parts)&&!lib.some(z=>z.id===c.id))lib.push({id:c.id||Date.now()+Math.random(),name:String(c.name||c.hex),hex:c.hex,brand:c.brand,mix:c.mix,crop:c.crop,parts:c.parts})});
+    persist();renderLib();
+  }).catch(()=>{});
+});
+renderLib();
+$("hx").addEventListener("keydown",e=>{if(e.key==="Enter"){crop=null;run()}});
+$("fab").onclick=()=>{
+  ["f","f2"].forEach(i=>$(i).value="");
+  cv.hidden=true;cx.clearRect(0,0,cv.width,cv.height);
+  $("dz").classList.remove("mini");$("tools").hidden=true;big=null;view=null;setMode("pick");$("hint").hidden=true;
+  chips.length=0;drawChips();
+  $("out").hidden=true;$("fab").hidden=true;$("recs").textContent="";
+  $("hx").value="#b5b0a9";$("pk").value="#b5b0a9";$("nm").value="";
+  cur=null;crop=null;scrollTo({top:0,behavior:"smooth"});
+};
+
+const T={w:["#F4F2EE",1],zw:["#F0EFEA",.6],ub:["#1F2A7A",2.2],pb:["#0E3A8A",3],cb:["#2A5CAA",1.2],ce:["#2F86C4",1],cy:["#0083B8",2.2],pg:["#0A5C4A",3],yp:["#F2C80F",1.3],cyl:["#F7D117",1.5],cym:["#F2B300",1.5],yo:["#C28A2B",1.2],rs:["#B0782F",1.3],bs:["#8A3A1F",1.5],ru:["#4A3A2A",1.5],bu:["#3B2418",1.6],crm:["#D13A24",1.8],nr:["#C8281E",1.8],mg:["#B0185A",2],qr:["#B0213F",2],al:["#7A1B2E",1.8],mb:["#1A1917",3],ib:["#1C1B19",2.5],lb:["#121110",3],dv:["#3B1F6B",3],vi:["#1B7F63",1.4],pgl:["#3F8F2F",1.3],pn:["#2F3A45",2]};
+const B={
+"Amsterdam (Talens)":[["w","Blanco de titanio (105)"],["ub","Ultramar (504)"],["ru","Sombra natural (408)"],["bu","Sombra tostada (409)"],["bs","Siena tostada (411)"],["rs","Siena natural (234)"],["yo","Ocre amarillo (227)"],["yp","Amarillo primario (275)"],["mg","Magenta primario (369)"],["cy","Cian primario (572)"],["mb","Negro óxido (735)"]],
+"Liquitex Basics":[["w","Blanco de titanio"],["ib","Negro marfil"],["mb","Negro Mars"],["ub","Azul ultramar"],["pb","Azul ftalo"],["pg","Verde ftalo"],["cyl","Amarillo cadmio claro (tono)"],["cym","Amarillo cadmio medio (tono)"],["yo","Óxido amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio medio (tono)"],["al","Carmín de alizarina (tono)"]],
+"Golden Heavy Body":[["w","Blanco de titanio"],["zw","Blanco de zinc"],["lb","Negro carbón"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto"],["ce","Azul cerúleo"],["pg","Verde ftalo"],["cyl","Amarillo cadmio claro"],["cym","Amarillo cadmio medio"],["yp","Amarillo hansa"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio medio"],["nr","Rojo naftol"],["mg","Magenta quinacridona"],["qr","Rojo quinacridona"],["dv","Violeta dioxazina"]],
+"Winsor & Newton Galeria":[["w","Blanco de titanio"],["ib","Negro marfil"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto (tono)"],["ce","Azul cerúleo (tono)"],["pg","Verde ftalo"],["cyl","Amarillo cadmio pálido (tono)"],["cym","Amarillo cadmio (tono)"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio (tono)"],["al","Carmín de alizarina (tono)"]],
+"Liquitex Heavy Body":[["w","Blanco de titanio"],["zw","Blanco de zinc"],["ib","Negro marfil"],["mb","Negro Mars"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto"],["ce","Azul cerúleo"],["pg","Verde ftalo"],["pgl","Verde permanente claro"],["cyl","Amarillo cadmio claro"],["cym","Amarillo cadmio medio"],["yp","Amarillo hansa"],["yo","Óxido amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio medio"],["mg","Magenta quinacridona"],["al","Carmín de alizarina permanente"],["dv","Violeta dioxazina"]],
+"Daler-Rowney System3":[["w","Blanco de titanio"],["ib","Negro marfil"],["mb","Negro Mars"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto (tono)"],["ce","Azul cerúleo (tono)"],["cy","Cian de proceso"],["pg","Verde ftalo"],["vi","Verde viridian (tono)"],["cyl","Amarillo cadmio claro (tono)"],["cym","Amarillo cadmio medio (tono)"],["yp","Amarillo de proceso"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio (tono)"],["mg","Magenta de proceso"],["al","Carmín de alizarina (tono)"]],
+"Van Gogh (Talens)":[["w","Blanco de titanio"],["ib","Negro marfil"],["mb","Negro Mars"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto (ultramar)"],["ce","Azul cerúleo (ftalo)"],["pg","Verde ftalo"],["pgl","Verde permanente claro"],["yp","Amarillo azo"],["cyl","Amarillo claro"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["nr","Rojo azo"],["mg","Magenta quinacridona"]],
+"Pébéo Studio Acrylics":[["w","Blanco de titanio"],["ib","Negro marfil"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto (tono)"],["ce","Azul cerúleo (tono)"],["pg","Verde ftalo"],["cyl","Amarillo cadmio claro (tono)"],["cym","Amarillo cadmio medio (tono)"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio (tono)"],["mg","Magenta"],["al","Carmín de alizarina (tono)"]],
+"Schmincke Primacryl":[["w","Blanco de titanio"],["ib","Negro marfil"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto"],["ce","Azul cerúleo"],["pg","Verde ftalo"],["vi","Verde viridian"],["cyl","Amarillo cadmio claro"],["cym","Amarillo cadmio medio"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio medio"],["mg","Magenta quinacridona"],["dv","Violeta dioxazina"]],
+"Sennelier Abstract":[["w","Blanco de titanio"],["ib","Negro marfil"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto"],["ce","Azul cerúleo"],["pg","Verde ftalo"],["cyl","Amarillo cadmio claro"],["cym","Amarillo cadmio medio"],["yp","Amarillo primario"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio medio"],["mg","Magenta quinacridona"],["qr","Rojo quinacridona"],["al","Carmín de alizarina"],["dv","Violeta dioxazina"]],
+"Paleta completa (genérica)":[["w","Blanco de titanio"],["zw","Blanco de zinc"],["ib","Negro marfil"],["mb","Negro Mars"],["lb","Negro de humo"],["pn","Gris de Payne"],["ub","Azul ultramar"],["pb","Azul ftalo"],["cb","Azul cobalto"],["ce","Azul cerúleo"],["cy","Cian primario"],["pg","Verde ftalo"],["vi","Verde viridian"],["pgl","Verde permanente claro"],["cyl","Amarillo cadmio claro"],["cym","Amarillo cadmio medio"],["yp","Amarillo primario"],["yo","Ocre amarillo"],["rs","Siena natural"],["bs","Siena tostada"],["ru","Sombra natural"],["bu","Sombra tostada"],["crm","Rojo cadmio medio"],["nr","Rojo naftol"],["mg","Magenta quinacridona"],["qr","Rojo quinacridona"],["al","Carmín de alizarina"],["dv","Violeta dioxazina"]]
+};
+const PK="mezclas:pal";let ps={brand:"Amsterdam (Talens)",off:{},custom:[]};
+try{Object.assign(ps,JSON.parse(localStorage.getItem(PK)||"{}"))}catch(e){}
+if(!B[ps.brand])ps.brand="Amsterdam (Talens)";
+function savePs(){try{localStorage.setItem(PK,JSON.stringify(ps))}catch(e){}}
+function allTubes(){return B[ps.brand].map(([k,n])=>({n,h:T[k][0],s:T[k][1]})).concat(ps.custom.map(c=>({n:c.n+" (mío)",h:c.h,s:1.5})))}
+function pick(tl){
+  const ids=[];for(let i=1;i<P.length;i++)ids.push(i);
+  if(ids.length<=10)return ids;
+  const sc=ids.map(i=>{let m=1e9;for(let k=1;k<20;k+=2)m=Math.min(m,de(lab(mix([[i,k],[0,20-k]])),tl));return[i,m]}).sort((a,b)=>a[1]-b[1]);
+  const set=new Set(sc.slice(0,8).map(x=>x[0]));
+  ids.map(i=>[i,lab(hex2(P[i][1]).map(lin))[0]]).sort((a,b)=>a[1]-b[1]).slice(0,2).forEach(x=>set.add(x[0]));
+  return[...set].sort((a,b)=>a-b);
+}
+function applyPs(){
+  const off=ps.off[ps.brand]||[],t=allTubes();
+  const act=t.filter((x,i)=>i===0||!off.includes(x.n));
+  P=act.map(x=>[x.n,x.h,x.s]);
+  LN=P.map(q=>hex2(q[1]).map(lin).map(v=>Math.log(Math.max(v,.004))));
+  const br=$("br");br.textContent="";
+  Object.keys(B).forEach(k=>{const o=document.createElement("option");o.value=o.textContent=k;br.appendChild(o)});
+  br.value=ps.brand;
+  const box=$("tl");box.textContent="";
+  t.forEach((x,i)=>{
+    const l=document.createElement("label");l.className="tb";
+    const c=document.createElement("input");c.type="checkbox";c.checked=i===0||!off.includes(x.n);c.disabled=i===0;
+    c.onchange=()=>{const o=(ps.off[ps.brand]||[]).filter(v=>v!==x.n);if(!c.checked)o.push(x.n);ps.off[ps.brand]=o;savePs();applyPs()};
+    const d=document.createElement("i");d.style.background=x.h;
+    const n=document.createElement("span");n.textContent=x.n;
+    l.appendChild(c);l.appendChild(d);l.appendChild(n);box.appendChild(l);
+  });
+  $("cnt").textContent=act.length;
+  if(!$("out").hidden)run();
+}
+$("br").onchange=e=>{ps.brand=e.target.value;savePs();applyPs()};
+$("ca").onclick=()=>{const n=$("cn").value.trim();if(!n)return;ps.custom.push({n,h:$("cc").value});$("cn").value="";savePs();applyPs()};
+$("cd").onclick=()=>{ps.custom=[];savePs();applyPs()};
+applyPs();
+
+function pc(a){const t=a.reduce((x,y)=>x+y,0),f=a.map(v=>v*100/t),r=f.map(Math.floor);let d=100-r.reduce((x,y)=>x+y,0);f.map((v,i)=>[v-r[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,d).forEach(z=>r[z[1]]++);return r}
+let big=null,view=null,mode="pick",sel0=null,justC=false;
+function draw(){const w=Math.round(Math.min(900,view.w));cv.width=w;cv.height=Math.max(1,Math.round(view.h*w/view.w));cx.drawImage(big,view.x,view.y,view.w,view.h,0,0,cv.width,cv.height)}
+function setMode(m){mode=m;$("mp").classList.toggle("on",m==="pick");$("mc").classList.toggle("on",m==="crop");cv.style.touchAction=m==="crop"?"none":"manipulation";$("hint").textContent=m==="crop"?"Arrastra sobre la foto para recortar la zona.":"Toca la foto para muestrear el color."}
+function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function showSel(a,b){const sx=cv.getBoundingClientRect().width/cv.width,d=$("sel");d.hidden=false;d.style.left=cv.offsetLeft+Math.min(a[0],b[0])*sx+"px";d.style.top=cv.offsetTop+Math.min(a[1],b[1])*sx+"px";d.style.width=Math.abs(a[0]-b[0])*sx+"px";d.style.height=Math.abs(a[1]-b[1])*sx+"px"}
+cv.addEventListener("pointerdown",e=>{if(mode!=="crop"||!big)return;sel0=pos(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
+cv.addEventListener("pointermove",e=>{if(sel0)showSel(sel0,pos(e))});
+cv.addEventListener("pointerup",e=>{
+  if(!sel0)return;
+  const a=sel0,b=pos(e);sel0=null;$("sel").hidden=true;
+  const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);
+  if(w<12||h<12)return;
+  const k=view.w/cv.width;
+  view={x:view.x+x*k,y:view.y+y*k,w:w*k,h:h*k};draw();
+  justC=true;setTimeout(()=>{justC=false},80);setMode("pick");
+});
+$("mp").onclick=()=>setMode("pick");
+$("mc").onclick=()=>setMode("crop");
+$("mr").onclick=()=>{if(!big)return;view={x:0,y:0,w:big.width,h:big.height};draw();setMode("pick")};
+let selChip=null;
+$("cs").onclick=()=>{if(selChip===null)return;chips.splice(selChip,1);selChip=null;drawChips()};
+$("cl").onclick=()=>{chips.length=0;selChip=null;drawChips()};
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
