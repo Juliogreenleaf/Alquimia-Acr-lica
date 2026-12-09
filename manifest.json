@@ -32,5 +32,28 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-1.jpg",
+      "sizes": "720x1437",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Pantalla inicial: elige marca y haz una foto"
+    },
+    {
+      "src": "screenshot-2.jpg",
+      "sizes": "720x1437",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Colores detectados en tu foto"
+    },
+    {
+      "src": "screenshot-3.jpg",
+      "sizes": "720x1437",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Receta de mezcla en porcentajes"
+    }
   ]
 }
