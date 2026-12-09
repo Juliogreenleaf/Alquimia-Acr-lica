@@ -302,6 +302,14 @@ body::before{display:none}
 /* ===== Título artístico: pintura multicolor con pincelada ===== */
 .top h1{display:block;position:relative;width:max-content;max-width:100%;margin:6px auto 4px;padding:0 6px 14px;text-align:center;transform:rotate(-3deg);font:400 clamp(2.3rem,11vw,3rem)/1.05 "Caveat Brush","Brush Script MT",cursive;background:linear-gradient(100deg,#2B3FA0 0%,#6A3FD6 24%,#B0185A 46%,#E4572E 70%,#F2B705 94%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px rgba(70,25,10,.45);text-shadow:none;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 3px 4px rgba(0,0,0,.28))}
 .top h1::after{content:"";position:absolute;left:4%;right:2%;bottom:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 24%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 15 C 60 6, 140 4, 296 9 C 220 12, 150 15, 90 19 C 60 21, 30 21, 4 15 Z%22 fill=%22%238E3B1A%22 fill-opacity=%22.85%22/%3E%3Cpath d=%22M40 16 C 110 11, 190 10, 270 11%22 stroke=%22%23fff%22 stroke-opacity=%22.35%22 stroke-width=%221.4%22 fill=%22none%22/%3E%3C/svg%3E") center/100% 100% no-repeat;-webkit-text-fill-color:initial}
+.credit{margin:10px 0 2px;text-align:center;font:700 .9rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em}
+.credit a{color:var(--rust);text-decoration:none;padding:3px 12px;border-radius:999px;background:rgba(233,235,239,.85);text-shadow:0 1px 0 rgba(255,255,255,.8);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.sheet .credit{margin:0 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.credit{font:500 .72rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;margin:8px 0 0}
+.credit a{color:#8A8F99;background:none;box-shadow:none;padding:0;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7)}
+.credit a{color:#555A64;text-shadow:0 0 4px rgba(255,255,255,.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .credit a{color:#C4C8D0;text-shadow:0 0 4px rgba(0,0,0,.7)}}
+:root[data-theme="dark"] .credit a{color:#C4C8D0;text-shadow:0 0 4px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
@@ -347,7 +355,7 @@ body::before{display:none}
   <div class="row"><button class="sec" id="ex">Exportar copia</button><label class="sec">Importar copia<input id="im" type="file" accept="application/json,.json"></label></div>
 </div></div>
 </main>
-<footer class="foot"><a class="kf" href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span>Invítame a un café</span></a></footer>
+<footer class="foot"><a class="kf" href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span>Invítame a un café</span></a><p class="credit"><a href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener">@greenleafdgn</a></p></footer>
 <script>
 let P=[
 ["Blanco de titanio (105)","#F4F2EE",1],
@@ -768,6 +776,7 @@ function showFix(c){
   const p=document.createElement("p");p.className="m";p.textContent="Mezcla bien, haz otra foto y repite hasta que el color coincida.";box.appendChild(p);
 }
 addEventListener("resize",()=>{if(img2)fit2()});
+document.querySelectorAll(".sheet").forEach(sh=>sh.appendChild(document.querySelector(".credit").cloneNode(true)));
 </script>
 </body>
 </html>
