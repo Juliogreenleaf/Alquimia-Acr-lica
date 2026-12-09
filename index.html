@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Alquimia">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,300;400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#EEF0EC;--ink:#1D2126;--mut:#5E656D;--card:#FAFBF9;--line:#D5D9D2;--acc:#2B3FA0;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171B;--ink:#E9ECEF;--mut:#9AA2AB;--card:#1D2127;--line:#2E343B;--acc:#8396FF;--on:#10131A}}
@@ -174,8 +174,8 @@ body{background:radial-gradient(900px 420px at 105% -8%,rgba(106,63,214,.14),tra
 body::before{background:#1F2C8A}
 .top h1{color:#fff;display:flex;align-items:center;gap:9px;font-size:1.25rem}
 .lg{flex:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
-#br{appearance:none;-webkit-appearance:none;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;font-weight:600;padding-right:34px}
-#br option{color:#111;background:#fff}
+#br,#lg{appearance:none;-webkit-appearance:none;background-color:rgba(255,255,255,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:#fff;border:1.5px solid rgba(255,255,255,.5);border-radius:14px;font-weight:600;padding-right:34px}
+#br option,#lg option{color:#111;background:#fff}
 .card{background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);border-radius:22px}
 input[type=text],select{background-color:var(--card)}
 button{background:var(--grad);box-shadow:0 6px 16px rgba(60,60,180,.30);transition:transform .12s,box-shadow .12s}
@@ -205,7 +205,7 @@ figure i{box-shadow:inset 0 -8px 14px rgba(0,0,0,.22),inset 0 7px 10px rgba(255,
 .menu{gap:6px}
 .menu .sec{padding:10px 6px;font-size:.84rem;gap:6px;white-space:nowrap}
 .menu .sec::before{width:9px;height:9px}
-#br{text-overflow:ellipsis}
+#br,#lg{text-overflow:ellipsis}
 /* ===== Botones: mismo color de letra en todos ===== */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--grad:linear-gradient(135deg,#4457D6 0%,#7B52E6 100%);--on:#fff}}
 :root[data-theme="dark"]{--grad:linear-gradient(135deg,#4457D6 0%,#7B52E6 100%);--on:#fff}
@@ -240,8 +240,8 @@ body::before{background:#DADDE2}
 .top h1{color:var(--rust);text-shadow:0 1px 0 rgba(255,255,255,.75);font-size:1.3rem}
 .bm{flex:none;width:100%}
 .bm select{width:100%}
-#br{background-color:rgba(255,255,255,.6);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%238E3B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");color:var(--rust);border:1px solid #9DA3AD;font-weight:700}
-#br option{color:#222}
+#br,#lg{background-color:rgba(255,255,255,.6);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%238E3B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");color:var(--rust);border:1px solid #9DA3AD;font-weight:700}
+#br option,#lg option{color:#222}
 .bar{background:var(--silver);box-shadow:0 6px 18px rgba(50,50,70,.25);border-bottom:1px solid rgba(255,255,255,.7)}
 .bar b{color:var(--rust);text-shadow:0 1px 0 rgba(255,255,255,.7)}
 button:not(.pc):not(.dot):not(.pic):not(.bar .sec),label.sec,.src .drop,.src .drop.pri,.kf,.bar .sec,.menu .sec{background:var(--silver);color:var(--rust);border:1px solid rgba(255,255,255,.8);font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 12px rgba(40,40,60,.28)}
@@ -265,7 +265,7 @@ button:not(.pc):not(.dot):not(.pic):not(.bar .sec),label.sec,.src .drop,.src .dr
 .foot .kf span{color:var(--rust)}
 /* ===== Blancos -> plateado ===== */
 :root{--bg:#DFE2E8;--card:#E6E9ED;--line:#C5CAD2;--mut:#55596A;--silver:linear-gradient(145deg,#E9EBEF 0%,#C9CED6 42%,#DFE2E7 58%,#B3B9C2 100%)}
-#br,.foot .kf{background-color:#DDE0E6}
+#br,#lg,.foot .kf{background-color:#DDE0E6}
 .src .drop,.menu .sec{background:var(--silver)}
 .cmp .half{border-color:#B3B9C2}
 /* ===== Botones metálicos con relieve ===== */
@@ -275,11 +275,11 @@ button:not(.pc):not(.dot):not(.pic):not(.bar .sec):active,label.sec:active,.src 
 .sec.on{background:linear-gradient(180deg,#A7ADB7,#CDD1D8)!important;box-shadow:inset 0 3px 8px rgba(40,44,56,.55),0 0 0 #868D98!important;transform:translateY(3px)}
 .menu .sec{border-radius:14px}
 .src .drop{border-radius:14px}
-#br{box-shadow:inset 0 2px 5px rgba(55,62,78,.3),0 1px 0 rgba(255,255,255,.8)}
+#br,#lg{box-shadow:inset 0 2px 5px rgba(55,62,78,.3),0 1px 0 rgba(255,255,255,.8)}
 .bm{display:flex;flex-direction:column;align-items:stretch;gap:5px;width:100%;margin:0 0 10px;flex:none}
 .bm span{display:inline-block;align-self:flex-start;font-size:.78rem;font-weight:700;color:var(--rust);background:rgba(233,235,239,.88);padding:3px 11px;border-radius:999px;text-shadow:0 1px 0 rgba(255,255,255,.8)}
-#br{padding:10px 38px 10px 14px;font-size:.95rem}
-#br{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%238E3B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center,var(--metal);color:var(--rust);font-weight:700;border:1px solid #8D949F;border-top-color:#fff;border-bottom-color:#78808B;text-shadow:0 1px 0 rgba(255,255,255,.85);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(55,62,78,.32),0 3px 0 #868D98,0 8px 14px rgba(30,32,45,.32)}
+#br,#lg{padding:10px 38px 10px 14px;font-size:.95rem}
+#br,#lg{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%238E3B1A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 14px center,var(--metal);color:var(--rust);font-weight:700;border:1px solid #8D949F;border-top-color:#fff;border-bottom-color:#78808B;text-shadow:0 1px 0 rgba(255,255,255,.85);box-shadow:inset 0 2px 0 rgba(255,255,255,.95),inset 0 -3px 5px rgba(55,62,78,.32),0 3px 0 #868D98,0 8px 14px rgba(30,32,45,.32)}
 #pal .bm{margin:2px 0 10px}
 .top h1{justify-content:center;background:linear-gradient(180deg,#fff,#F1F2F5);border-radius:16px;padding:10px 14px;font-size:clamp(1.55rem,7.4vw,2.1rem);line-height:1.05;box-shadow:inset 0 1px 3px rgba(40,44,56,.25),0 1px 0 rgba(255,255,255,.9)}
 .top h1 .lg{width:36px;height:36px}
@@ -304,61 +304,202 @@ body::before{display:none}
 .top h1{display:block;position:relative;width:max-content;max-width:100%;margin:6px auto 4px;padding:0 6px 14px;text-align:center;transform:rotate(-3deg);font:400 clamp(2.3rem,11vw,3rem)/1.05 "Caveat Brush","Brush Script MT",cursive;background:linear-gradient(100deg,#2B3FA0 0%,#6A3FD6 24%,#B0185A 46%,#E4572E 70%,#F2B705 94%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px rgba(70,25,10,.45);text-shadow:none;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 5px rgba(255,255,255,.95)) drop-shadow(0 3px 4px rgba(0,0,0,.28))}
 .top h1::after{content:"";position:absolute;left:4%;right:2%;bottom:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 24%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M4 15 C 60 6, 140 4, 296 9 C 220 12, 150 15, 90 19 C 60 21, 30 21, 4 15 Z%22 fill=%22%238E3B1A%22 fill-opacity=%22.85%22/%3E%3Cpath d=%22M40 16 C 110 11, 190 10, 270 11%22 stroke=%22%23fff%22 stroke-opacity=%22.35%22 stroke-width=%221.4%22 fill=%22none%22/%3E%3C/svg%3E") center/100% 100% no-repeat;-webkit-text-fill-color:initial}
 .credit{margin:10px 0 2px;text-align:center;font:700 .9rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em}
-.credit a{color:var(--rust);text-decoration:none;padding:3px 12px;border-radius:999px;background:rgba(233,235,239,.85);text-shadow:0 1px 0 rgba(255,255,255,.8);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.credit a,.credit .ver{color:var(--rust);text-decoration:none;padding:3px 12px;border-radius:999px;background:rgba(233,235,239,.85);text-shadow:0 1px 0 rgba(255,255,255,.8);box-shadow:0 1px 4px rgba(0,0,0,.2)}
 .sheet .credit{margin:0 0 calc(16px + env(safe-area-inset-bottom,0px))}
 .credit{font:500 .72rem/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;margin:8px 0 0}
-.credit a{color:#8A8F99;background:none;box-shadow:none;padding:0;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7)}
-.credit a{color:#555A64;text-shadow:0 0 4px rgba(255,255,255,.75)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .credit a{color:#C4C8D0;text-shadow:0 0 4px rgba(0,0,0,.7)}}
-:root[data-theme="dark"] .credit a{color:#C4C8D0;text-shadow:0 0 4px rgba(0,0,0,.7)}
+.credit a,.credit .ver{color:#8A8F99;background:none;box-shadow:none;padding:0;text-shadow:0 0 3px rgba(255,255,255,.9),0 0 6px rgba(255,255,255,.7)}
+.credit a,.credit .ver{color:#555A64;text-shadow:0 0 4px rgba(255,255,255,.75)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .credit a,:root:not([data-theme="light"]) .credit .ver{color:#C4C8D0;text-shadow:0 0 4px rgba(0,0,0,.7)}}
+:root[data-theme="dark"] .credit a,:root[data-theme="dark"] .credit .ver{color:#C4C8D0;text-shadow:0 0 4px rgba(0,0,0,.7)}
 html{color-scheme:light}
+.top .bm{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:var(--sh);border-radius:22px;padding:8px}
+.top .bm{flex-direction:row;align-items:stretch;gap:8px}.top .bm #br{flex:1 1 auto;width:auto;min-width:0}.top .bm #lg{flex:none;width:auto}
+.credit .ver{margin-left:.8em}
+.top h1{margin-bottom:2px}.top .bm{margin-top:10px}.top h1 .hv{position:absolute;right:-.2em;bottom:-.62em;font-size:.46em;line-height:1;letter-spacing:.02em;background:linear-gradient(100deg,#B0185A 0%,#E4572E 50%,#F2B705 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:.5px rgba(70,25,10,.45)}
+main{padding-bottom:0}.main-card{margin-bottom:0}.foot{margin-top:10px}
+body *:not(h1):not(h1 *){font-weight:400!important}body :is(b,strong,h3,h4,button,button *,.sec,.sec *,.kf,.kf *,select,.credit a):not(h1 *){font-weight:500!important}
 </style>
 </head>
 <body>
-<header class="top"><div class="in"><h1>Alquimia Acrílica</h1><label class="bm"><select id="br" aria-label="Marca de pintura"></select></label></div></header>
+<header class="top"><div class="in"><h1>Alquimia Acrílica<span class="hv">V.1.1</span></h1><div class="bm"><select id="br" aria-label="Marca de pintura" data-ta="brand"></select><select id="lg" aria-label="Idioma" data-ta="lang"></select></div></div></header>
 <main>
-<div class="card" id="pal"><div class="menu"><button class="sec" id="bt"><span>Mis tubos<span id="cnt" hidden></span></span></button><button class="sec" id="bc"><span>Mis colores (<span id="ccnt">0</span>)</span></button><button class="sec" id="bx"><span>Exportar</span></button></div></div>
+<div class="card" id="pal"><div class="menu"><button class="sec" id="bt"><span><span data-t="tubes">Mis tubos</span><span id="cnt" hidden></span></span></button><button class="sec" id="bc"><span><span data-t="colors">Mis colores</span> (<span id="ccnt">0</span>)</span></button><button class="sec" id="bx"><span data-t="export">Exportar</span></button></div></div>
 
 <div class="card main-card">
-  <div class="src" id="dz"><label class="drop pri"><input id="f2" type="file" accept="image/*" capture="environment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><strong>Hacer foto</strong></label><label class="drop"><input id="f" type="file" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/></svg><strong>Galería</strong></label></div>
-  <div class="ph" id="ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><p><b>Haz una foto o elige una de la galería</b></p><small>Aquí aparecerán los colores de tu foto</small></div>
+  <div class="src" id="dz"><label class="drop pri"><input id="f2" type="file" accept="image/*" capture="environment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><strong data-t="photo">Hacer foto</strong></label><label class="drop"><input id="f" type="file" accept="image/*"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/></svg><strong data-t="gallery">Galería</strong></label></div>
+  <div class="ph" id="ph"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><p><b data-t="phT">Haz una foto o elige una de la galería</b></p><small data-t="phS">Aquí aparecerán los colores de tu foto</small></div>
   <div class="cw"><canvas id="cv" width="10" height="10" hidden></canvas><div id="sel" hidden></div></div>
-  <div class="row" id="tools" hidden><button class="sec" id="mc">Recortar</button><button class="sec" id="mr">Restaurar</button><label class="szl">Muestra al tocar<select id="sz"><option value="1">Punto (exacto)</option><option value="4" selected>Zona pequeña</option><option value="12">Zona grande</option></select></label>
-    <label class="szl">Colores a detectar<select id="nk"><option value="4">4 colores</option><option value="6">6 colores</option><option value="8" selected>8 colores</option><option value="12">12 colores</option></select></label></div>
+  <div class="row" id="tools" hidden><button class="sec" id="mc" data-t="crop">Recortar</button><button class="sec" id="mr" data-t="restore">Restaurar</button><label class="szl"><span data-t="sample">Muestra al tocar</span><select id="sz"><option value="1" data-t="pt">Punto (exacto)</option><option value="4" selected data-t="zs">Zona pequeña</option><option value="12" data-t="zl">Zona grande</option></select></label>
+    <label class="szl"><span data-t="detect">Colores a detectar</span><select id="nk"><option value="4" data-t="ncol" data-n="4">4 colores</option><option value="6" data-t="ncol" data-n="6">6 colores</option><option value="8" selected data-t="ncol" data-n="8">8 colores</option><option value="12" data-t="ncol" data-n="12">12 colores</option></select></label></div>
   <p class="m" id="hint" hidden>Toca un color de abajo o toca la foto.</p>
-  <div id="pw" hidden><p class="m" style="margin:8px 2px 6px"><b>Colores de la foto</b> · toca uno</p><div id="pg"></div></div>
-  <p class="m" id="chl" hidden>Tus muestras tocadas en la foto:</p>
+  <div id="pw" hidden><p class="m" style="margin:8px 2px 6px" data-th="palH"><b>Colores de la foto</b> · toca uno</p><div id="pg"></div></div>
+  <p class="m" id="chl" hidden data-t="chips">Tus muestras tocadas en la foto:</p>
   <div class="chips" id="ch"></div>
-  <div class="row"><button class="sec" id="cs" hidden>Borrar la seleccionada</button><button class="sec" id="cl" hidden>Borrar todas</button></div>
-  <button id="fab" class="fab" hidden>Nueva mezcla</button>
-  <div class="manual"><p class="m" style="margin:0 2px 6px"><b>O escribe un color a mano</b> (sin foto): código HEX o cuadro de color</p>
-    <div class="row" style="margin-top:0"><input id="pk" type="color" value="#b5b0a9" aria-label="Elegir color"><input id="hx" type="text" value="#b5b0a9" aria-label="Código HEX"><button id="go">Mezclar</button></div></div>
+  <div class="row"><button class="sec" id="cs" hidden data-t="delSel">Borrar la seleccionada</button><button class="sec" id="cl" hidden data-t="delAll">Borrar todas</button></div>
+  <button id="fab" class="fab" hidden data-t="newMix">Nueva mezcla</button>
+  <div class="manual"><p class="m" style="margin:0 2px 6px" data-th="manual"><b>O escribe un color a mano</b> (sin foto): código HEX o cuadro de color</p>
+    <div class="row" style="margin-top:0"><input id="pk" type="color" value="#b5b0a9" aria-label="Elegir color" data-ta="pick"><input id="hx" type="text" value="#b5b0a9" aria-label="Código HEX" data-ta="hex"><button id="go" data-t="mixBtn">Mezclar</button></div></div>
 </div>
 
-<div class="sheet" id="out" hidden><header class="bar"><button class="sec" id="bk">← Volver</button><b>Tu mezcla</b><button class="sec" id="nw">Nueva mezcla</button></header><div class="sbody">
-  <div class="cmp"><figure><div class="half" id="tg"></div><figcaption>Color de la foto <em id="tghex"></em></figcaption></figure><figure><div class="half" id="mix"></div><figcaption>Tu mezcla <em id="mixhex"></em></figcaption></figure></div>
+<div class="sheet" id="out" hidden><header class="bar"><button class="sec" id="bk" data-t="back">← Volver</button><b data-t="yourMix">Tu mezcla</b><button class="sec" id="nw" data-t="newMix">Nueva mezcla</button></header><div class="sbody">
+  <div class="cmp"><figure><div class="half" id="tg"></div><figcaption><span data-t="photoCol">Color de la foto</span> <em id="tghex"></em></figcaption></figure><figure><div class="half" id="mix"></div><figcaption><span data-t="yourMix">Tu mezcla</span> <em id="mixhex"></em></figcaption></figure></div>
   <div id="recs"></div>
-  <div class="row"><input id="nm" type="text" placeholder="Nombre (ej. Gris manta)" aria-label="Nombre del color"><button id="sv">Guardar</button></div>
-  <div class="fix"><h3>¿Ya estás mezclando?</h3><p class="m" style="margin:0 0 10px">Haz una foto de tu mezcla en la paleta y te digo qué añadir para llegar al color.</p>
-    <div class="src one"><label class="drop pri"><input id="f3" type="file" accept="image/*" capture="environment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><strong>Foto de mi mezcla</strong></label></div>
+  <div class="row"><input id="nm" type="text" placeholder="Nombre (ej. Gris manta)" aria-label="Nombre del color" data-tp="name" data-ta="colName"><button id="sv" data-t="save">Guardar</button></div>
+  <div class="fix"><h3 data-t="fixH">¿Ya estás mezclando?</h3><p class="m" style="margin:0 0 10px" data-t="fixP">Haz una foto de tu mezcla en la paleta y te digo qué añadir para llegar al color.</p>
+    <div class="src one"><label class="drop pri"><input id="f3" type="file" accept="image/*" capture="environment"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><strong data-t="fixBtn">Foto de mi mezcla</strong></label></div>
     <div class="cw"><canvas id="cv2" width="10" height="10" hidden></canvas></div>
     <div id="fres" hidden></div></div>
-  <p class="m">Los porcentajes son por volumen de pintura y suman 100. Es un cálculo aproximado: prueba en papel y mezcla un punto más claro, porque el acrílico oscurece al secar.</p>
+  <p class="m" data-t="note">Los porcentajes son por volumen de pintura y suman 100. Es un cálculo aproximado: prueba en papel y mezcla un punto más claro, porque el acrílico oscurece al secar.</p>
 </div></div>
-<div class="sheet" id="tubes" hidden><header class="bar"><button class="sec" id="bk2">← Volver</button><b>Mis tubos</b><span></span></header><div class="sbody">
+<div class="sheet" id="tubes" hidden><header class="bar"><button class="sec" id="bk2" data-t="back">← Volver</button><b data-t="tubes">Mis tubos</b><span></span></header><div class="sbody">
   <div id="tl"></div>
-  <p class="m">Listas aproximadas según los pigmentos habituales de cada gama. Desmarca los tubos que no tengas o añade los tuyos.</p>
-  <div class="row"><input id="cc" type="color" value="#808080" aria-label="Color del tubo"><input id="cn" type="text" placeholder="Nombre del tubo propio"><button class="sec" id="ca">Añadir</button></div>
-  <div class="row"><button class="sec" id="cd">Quitar mis tubos añadidos</button></div>
+  <p class="m" data-t="tubesNote">Listas aproximadas según los pigmentos habituales de cada gama. Desmarca los tubos que no tengas o añade los tuyos.</p>
+  <div class="row"><input id="cc" type="color" value="#808080" aria-label="Color del tubo" data-ta="tubeCol"><input id="cn" type="text" placeholder="Nombre del tubo propio" data-tp="tubeName"><button class="sec" id="ca" data-t="add">Añadir</button></div>
+  <div class="row"><button class="sec" id="cd" data-t="rmCustom">Quitar mis tubos añadidos</button></div>
 </div></div>
-<div class="sheet" id="libs" hidden><header class="bar"><button class="sec" id="bk3">← Volver</button><b>Mis colores</b><span></span></header><div class="sbody">
+<div class="sheet" id="libs" hidden><header class="bar"><button class="sec" id="bk3" data-t="back">← Volver</button><b data-t="colors">Mis colores</b><span></span></header><div class="sbody">
   <div id="lst"></div>
-  <p class="m" id="emp">Aún no has guardado ninguno. Haz una mezcla y pulsa Guardar.</p>
-  <div class="row"><button class="sec" id="ex">Exportar copia</button><label class="sec">Importar copia<input id="im" type="file" accept="application/json,.json"></label></div>
+  <p class="m" id="emp" data-t="empty">Aún no has guardado ninguno. Haz una mezcla y pulsa Guardar.</p>
+  <div class="row"><button class="sec" id="ex" data-t="expCopy">Exportar copia</button><label class="sec"><span data-t="impCopy">Importar copia</span><input id="im" type="file" accept="application/json,.json"></label></div>
 </div></div>
 </main>
-<footer class="foot"><a class="kf" href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span>Invítame a un café</span></a><p class="credit"><a href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener">@greenleafdgn</a></p></footer>
+<footer class="foot"><a class="kf" href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg><span data-t="coffee">Invítame a un café</span></a><p class="credit"><a href="https://ko-fi.com/greenleafdgn" target="_blank" rel="noopener">@greenleafdgn</a></p></footer>
 <script>
+const LS=["es","en","fr","it","pt","zh"],LN_=["ES","EN","FR","IT","PT","中文"],LF=["Español","English","Français","Italiano","Português","中文"];
+const S={
+brand:["Marca de pintura","Paint brand","Marque de peinture","Marca di colori","Marca de tinta","颜料品牌"],
+lang:["Idioma","Language","Langue","Lingua","Idioma","语言"],
+tubes:["Mis tubos","My tubes","Mes tubes","I miei tubetti","Meus tubos","我的颜料"],
+colors:["Mis colores","My colors","Mes couleurs","I miei colori","Minhas cores","我的颜色"],
+export:["Exportar","Export","Exporter","Esporta","Exportar","导出"],
+photo:["Hacer foto","Take photo","Prendre une photo","Scatta foto","Tirar foto","拍照"],
+gallery:["Galería","Gallery","Galerie","Galleria","Galeria","相册"],
+phT:["Haz una foto o elige una de la galería","Take a photo or pick one from your gallery","Prenez une photo ou choisissez-en une dans la galerie","Scatta una foto o scegline una dalla galleria","Tire uma foto ou escolha uma da galeria","拍一张照片或从相册中选择"],
+phS:["Aquí aparecerán los colores de tu foto","Your photo's colors will appear here","Les couleurs de votre photo apparaîtront ici","Qui appariranno i colori della tua foto","Aqui aparecerão as cores da sua foto","照片中的颜色会显示在这里"],
+crop:["Recortar","Crop","Recadrer","Ritaglia","Recortar","裁剪"],
+restore:["Restaurar","Restore","Restaurer","Ripristina","Restaurar","还原"],
+sample:["Muestra al tocar","Sample on tap","Échantillon au toucher","Campione al tocco","Amostra ao tocar","点按取样"],
+pt:["Punto (exacto)","Point (exact)","Point (exact)","Punto (esatto)","Ponto (exato)","单点（精确）"],
+zs:["Zona pequeña","Small area","Petite zone","Area piccola","Área pequena","小区域"],
+zl:["Zona grande","Large area","Grande zone","Area grande","Área grande","大区域"],
+detect:["Colores a detectar","Colors to detect","Couleurs à détecter","Colori da rilevare","Cores a detectar","检测颜色数"],
+ncol:["{n} colores","{n} colors","{n} couleurs","{n} colori","{n} cores","{n} 种颜色"],
+hint:["Toca un color de abajo o toca la foto.","Tap a color below or tap the photo.","Touchez une couleur ci-dessous ou touchez la photo.","Tocca un colore qui sotto o tocca la foto.","Toque numa cor abaixo ou na foto.","点按下方的颜色或点按照片。"],
+hintCrop:["Arrastra sobre la foto para recortar.","Drag over the photo to crop.","Faites glisser sur la photo pour recadrer.","Trascina sulla foto per ritagliare.","Arraste sobre a foto para recortar.","在照片上拖动以裁剪。"],
+palH:["<b>Colores de la foto</b> · toca uno","<b>Colors in the photo</b> · tap one","<b>Couleurs de la photo</b> · touchez-en une","<b>Colori della foto</b> · toccane uno","<b>Cores da foto</b> · toque numa","<b>照片中的颜色</b> · 点按一个"],
+chips:["Tus muestras tocadas en la foto:","Your samples from the photo:","Vos échantillons pris sur la photo :","I tuoi campioni presi dalla foto:","As suas amostras tiradas da foto:","你在照片上取的样："],
+delSel:["Borrar la seleccionada","Delete selected","Supprimer la sélection","Elimina la selezionata","Apagar a selecionada","删除所选"],
+delAll:["Borrar todas","Delete all","Tout supprimer","Elimina tutte","Apagar todas","全部删除"],
+newMix:["Nueva mezcla","New mix","Nouveau mélange","Nuova miscela","Nova mistura","新调色"],
+manual:["<b>O escribe un color a mano</b> (sin foto): código HEX o cuadro de color","<b>Or enter a color by hand</b> (no photo): HEX code or color box","<b>Ou saisissez une couleur à la main</b> (sans photo) : code HEX ou sélecteur","<b>Oppure scrivi un colore a mano</b> (senza foto): codice HEX o selettore","<b>Ou escreva uma cor à mão</b> (sem foto): código HEX ou seletor de cor","<b>或手动输入颜色</b>（无需照片）：HEX 代码或取色框"],
+pick:["Elegir color","Choose color","Choisir une couleur","Scegli colore","Escolher cor","选择颜色"],
+hex:["Código HEX","HEX code","Code HEX","Codice HEX","Código HEX","HEX 代码"],
+mixBtn:["Mezclar","Mix","Mélanger","Mescola","Misturar","调配"],
+back:["← Volver","← Back","← Retour","← Indietro","← Voltar","← 返回"],
+yourMix:["Tu mezcla","Your mix","Votre mélange","La tua miscela","Sua mistura","你的调色"],
+photoCol:["Color de la foto","Photo color","Couleur de la photo","Colore della foto","Cor da foto","照片颜色"],
+name:["Nombre (ej. Gris manta)","Name (e.g. Blanket grey)","Nom (ex. Gris couverture)","Nome (es. Grigio coperta)","Nome (ex. Cinza manta)","名称（例如：毯子灰）"],
+colName:["Nombre del color","Color name","Nom de la couleur","Nome del colore","Nome da cor","颜色名称"],
+save:["Guardar","Save","Enregistrer","Salva","Guardar","保存"],
+saved:["Guardado ✓","Saved ✓","Enregistré ✓","Salvato ✓","Guardado ✓","已保存 ✓"],
+fixH:["¿Ya estás mezclando?","Already mixing?","Vous mélangez déjà ?","Stai già mescolando?","Já está a misturar?","已经在调色了？"],
+fixP:["Haz una foto de tu mezcla en la paleta y te digo qué añadir para llegar al color.","Take a photo of your mix on the palette and I'll tell you what to add to reach the color.","Prenez en photo votre mélange sur la palette et je vous dirai quoi ajouter pour atteindre la couleur.","Scatta una foto della tua miscela sulla tavolozza e ti dico cosa aggiungere per arrivare al colore.","Tire uma foto da sua mistura na paleta e eu digo o que adicionar para chegar à cor.","给调色板上的混色拍张照，我会告诉你还需加入什么才能调出目标颜色。"],
+fixBtn:["Foto de mi mezcla","Photo of my mix","Photo de mon mélange","Foto della mia miscela","Foto da minha mistura","拍我的混色"],
+note:["Los porcentajes son por volumen de pintura y suman 100. Es un cálculo aproximado: prueba en papel y mezcla un punto más claro, porque el acrílico oscurece al secar.","Percentages are by volume of paint and add up to 100. It's an approximation: test on paper and mix a touch lighter, because acrylic darkens as it dries.","Les pourcentages sont en volume de peinture et totalisent 100. C'est un calcul approximatif : faites un essai sur papier et mélangez un peu plus clair, car l'acrylique fonce en séchant.","Le percentuali sono in volume di colore e sommano 100. È un calcolo approssimativo: prova su carta e mescola un po' più chiaro, perché l'acrilico scurisce asciugando.","As percentagens são em volume de tinta e somam 100. É um cálculo aproximado: teste em papel e misture um pouco mais claro, porque o acrílico escurece ao secar.","百分比按颜料体积计算，总和为 100。这是近似计算：请先在纸上试色，并调得稍浅一点，因为丙烯干后会变深。"],
+tubesNote:["Listas aproximadas según los pigmentos habituales de cada gama. Desmarca los tubos que no tengas o añade los tuyos.","Approximate lists based on each range's usual pigments. Untick the tubes you don't have or add your own.","Listes approximatives selon les pigments habituels de chaque gamme. Décochez les tubes que vous n'avez pas ou ajoutez les vôtres.","Elenchi approssimativi in base ai pigmenti abituali di ogni linea. Deseleziona i tubetti che non hai o aggiungi i tuoi.","Listas aproximadas segundo os pigmentos habituais de cada gama. Desmarque os tubos que não tem ou adicione os seus.","根据各系列常用颜料整理的大致清单。取消勾选你没有的颜料，或添加你自己的。"],
+tubeCol:["Color del tubo","Tube color","Couleur du tube","Colore del tubetto","Cor do tubo","颜料颜色"],
+tubeName:["Nombre del tubo propio","Name of your own tube","Nom de votre tube","Nome del tuo tubetto","Nome do seu tubo","自备颜料名称"],
+add:["Añadir","Add","Ajouter","Aggiungi","Adicionar","添加"],
+rmCustom:["Quitar mis tubos añadidos","Remove my added tubes","Retirer mes tubes ajoutés","Rimuovi i tubetti aggiunti","Remover os tubos adicionados","移除我添加的颜料"],
+empty:["Aún no has guardado ninguno. Haz una mezcla y pulsa Guardar.","You haven't saved any yet. Make a mix and tap Save.","Vous n'en avez encore enregistré aucune. Faites un mélange et touchez Enregistrer.","Non ne hai ancora salvato nessuno. Fai una miscela e tocca Salva.","Ainda não guardou nenhuma. Faça uma mistura e toque em Guardar.","还没有保存任何颜色。调一个颜色后点按“保存”。"],
+expCopy:["Exportar copia","Export backup","Exporter une copie","Esporta copia","Exportar cópia","导出备份"],
+impCopy:["Importar copia","Import backup","Importer une copie","Importa copia","Importar cópia","导入备份"],
+coffee:["Invítame a un café","Buy me a coffee","Offrez-moi un café","Offrimi un caffè","Pague-me um café","请我喝杯咖啡"],
+needTube:["Marca al menos un tubo además del blanco.","Tick at least one tube besides white.","Cochez au moins un tube en plus du blanc.","Seleziona almeno un tubetto oltre al bianco.","Marque pelo menos um tubo além do branco.","除白色外至少勾选一支颜料。"],
+best:["Mejor mezcla","Best mix","Meilleur mélange","Miscela migliore","Melhor mistura","最佳调色"],
+alt:["Alternativa {n}","Alternative {n}","Alternative {n}","Alternativa {n}","Alternativa {n}","备选 {n}"],
+dev:["desvío","deviation","écart","scarto","desvio","偏差"],
+open:["Abrir {n}","Open {n}","Ouvrir {n}","Apri {n}","Abrir {n}","打开 {n}"],
+del:["Borrar","Delete","Supprimer","Elimina","Apagar","删除"],
+palAria:["Color {h}, {p}% de la foto","Color {h}, {p}% of the photo","Couleur {h}, {p} % de la photo","Colore {h}, {p}% della foto","Cor {h}, {p}% da foto","颜色 {h}，占照片 {p}%"],
+now:["Tu mezcla ahora","Your mix now","Votre mélange actuel","La tua miscela ora","Sua mistura agora","当前混色"],
+target:["Objetivo","Target","Cible","Obiettivo","Objetivo","目标"],
+close:["¡Ya estás muy cerca del color! No hace falta añadir nada.","You're already very close to the color! No need to add anything.","Vous êtes déjà très proche de la couleur ! Inutile d'ajouter quoi que ce soit.","Sei già vicinissimo al colore! Non serve aggiungere nulla.","Já está muito perto da cor! Não precisa de adicionar nada.","已经非常接近目标颜色了！无需再添加。"],
+moreTubes:["Marca algún tubo más en Mis tubos para poder ajustar.","Tick a few more tubes in My tubes so I can adjust.","Cochez d'autres tubes dans Mes tubes pour pouvoir ajuster.","Seleziona altri tubetti in I miei tubetti per poter correggere.","Marque mais alguns tubos em Meus tubos para poder ajustar.","请在“我的颜料”中多勾选几支以便调整。"],
+addTo:["Añade a tu mezcla","Add to your mix","Ajoutez à votre mélange","Aggiungi alla tua miscela","Adicione à sua mistura","加入你的混色"],
+other:["Otra opción: añade","Another option: add","Autre option : ajoutez","Altra opzione: aggiungi","Outra opção: adicione","另一种方案：加入"],
+pctNow:["(% sobre lo que tienes ahora)","(% of what you have now)","(% de ce que vous avez maintenant)","(% su quanto hai ora)","(% sobre o que tem agora)","（相对现有混色的百分比）"],
+repeat:["Mezcla bien, haz otra foto y repite hasta que el color coincida.","Mix well, take another photo and repeat until the color matches.","Mélangez bien, reprenez une photo et recommencez jusqu'à ce que la couleur corresponde.","Mescola bene, scatta un'altra foto e ripeti finché il colore coincide.","Misture bem, tire outra foto e repita até a cor coincidir.","充分混合后再拍一张，重复直到颜色一致。"]
+};
+const TN={
+"Amarillo arilida":["Arylide Yellow","Jaune arylide","Giallo arilide","Amarelo arilida","芳基黄"],
+"Amarillo azo":["Azo Yellow","Jaune azoïque","Giallo azoico","Amarelo azo","偶氮黄"],
+"Amarillo cadmio":["Cadmium Yellow","Jaune de cadmium","Giallo di cadmio","Amarelo cádmio","镉黄"],
+"Amarillo cadmio claro":["Cadmium Yellow Light","Jaune de cadmium clair","Giallo di cadmio chiaro","Amarelo cádmio claro","浅镉黄"],
+"Amarillo cadmio medio":["Cadmium Yellow Medium","Jaune de cadmium moyen","Giallo di cadmio medio","Amarelo cádmio médio","中镉黄"],
+"Amarillo cadmio pálido":["Cadmium Yellow Pale","Jaune de cadmium pâle","Giallo di cadmio pallido","Amarelo cádmio pálido","淡镉黄"],
+"Amarillo claro":["Light Yellow","Jaune clair","Giallo chiaro","Amarelo claro","浅黄"],
+"Amarillo de proceso":["Process Yellow","Jaune process","Giallo processo","Amarelo processo","印刷黄"],
+"Amarillo hansa":["Hansa Yellow","Jaune hansa","Giallo hansa","Amarelo hansa","汉莎黄"],
+"Amarillo limón":["Lemon Yellow","Jaune citron","Giallo limone","Amarelo limão","柠檬黄"],
+"Amarillo primario":["Primary Yellow","Jaune primaire","Giallo primario","Amarelo primário","原色黄"],
+"Azul cerúleo":["Cerulean Blue","Bleu céruléum","Blu ceruleo","Azul cerúleo","天蓝"],
+"Azul cobalto":["Cobalt Blue","Bleu de cobalt","Blu cobalto","Azul cobalto","钴蓝"],
+"Azul ftalo":["Phthalo Blue","Bleu phtalo","Blu ftalo","Azul ftalo","酞菁蓝"],
+"Azul primario":["Primary Blue","Bleu primaire","Blu primario","Azul primário","原色蓝"],
+"Azul ultramar":["Ultramarine Blue","Bleu outremer","Blu oltremare","Azul ultramar","群青蓝"],
+"Blanco de titanio":["Titanium White","Blanc de titane","Bianco di titanio","Branco de titânio","钛白"],
+"Blanco de zinc":["Zinc White","Blanc de zinc","Bianco di zinco","Branco de zinco","锌白"],
+"Carmín":["Crimson","Carmin","Carminio","Carmim","胭脂红"],
+"Carmín de alizarina":["Alizarin Crimson","Cramoisi d'alizarine","Cremisi d'alizarina","Carmim de alizarina","茜素深红"],
+"Carmín de alizarina permanente":["Permanent Alizarin Crimson","Cramoisi d'alizarine permanent","Cremisi d'alizarina permanente","Carmim de alizarina permanente","永固茜素深红"],
+"Cian de proceso":["Process Cyan","Cyan process","Ciano processo","Ciano processo","印刷青"],
+"Cian primario":["Primary Cyan","Cyan primaire","Ciano primario","Ciano primário","原色青"],
+"Gris de Payne":["Payne's Grey","Gris de Payne","Grigio di Payne","Cinza de Payne","佩恩灰"],
+"Magenta":["Magenta","Magenta","Magenta","Magenta","品红"],
+"Magenta de proceso":["Process Magenta","Magenta process","Magenta processo","Magenta processo","印刷品红"],
+"Magenta primario":["Primary Magenta","Magenta primaire","Magenta primario","Magenta primário","原色品红"],
+"Magenta quinacridona":["Quinacridone Magenta","Magenta quinacridone","Magenta quinacridone","Magenta quinacridona","喹吖啶酮品红"],
+"Negro Mars":["Mars Black","Noir de Mars","Nero Marte","Preto Marte","马斯黑"],
+"Negro carbón":["Carbon Black","Noir de carbone","Nero carbone","Preto carvão","炭黑"],
+"Negro de humo":["Lamp Black","Noir de fumée","Nero fumo","Preto de fumo","灯黑"],
+"Negro marfil":["Ivory Black","Noir d'ivoire","Nero avorio","Preto marfim","象牙黑"],
+"Negro óxido":["Oxide Black","Noir oxyde","Nero ossido","Preto óxido","氧化铁黑"],
+"Ocre amarillo":["Yellow Ochre","Ocre jaune","Ocra gialla","Ocre amarelo","土黄"],
+"Rojo azo":["Azo Red","Rouge azoïque","Rosso azoico","Vermelho azo","偶氮红"],
+"Rojo cadmio":["Cadmium Red","Rouge de cadmium","Rosso di cadmio","Vermelho cádmio","镉红"],
+"Rojo cadmio medio":["Cadmium Red Medium","Rouge de cadmium moyen","Rosso di cadmio medio","Vermelho cádmio médio","中镉红"],
+"Rojo naftol":["Naphthol Red","Rouge naphtol","Rosso naftolo","Vermelho naftol","萘酚红"],
+"Rojo quinacridona":["Quinacridone Red","Rouge quinacridone","Rosso quinacridone","Vermelho quinacridona","喹吖啶酮红"],
+"Siena natural":["Raw Sienna","Terre de Sienne naturelle","Terra di Siena naturale","Siena natural","生赭"],
+"Siena tostada":["Burnt Sienna","Terre de Sienne brûlée","Terra di Siena bruciata","Siena queimada","熟赭"],
+"Sombra natural":["Raw Umber","Terre d'ombre naturelle","Terra d'ombra naturale","Sombra natural","生褐"],
+"Sombra tostada":["Burnt Umber","Terre d'ombre brûlée","Terra d'ombra bruciata","Sombra queimada","熟褐"],
+"Ultramar":["Ultramarine","Outremer","Oltremare","Ultramar","群青"],
+"Verde ftalo":["Phthalo Green","Vert phtalo","Verde ftalo","Verde ftalo","酞菁绿"],
+"Verde permanente claro":["Permanent Green Light","Vert permanent clair","Verde permanente chiaro","Verde permanente claro","浅永固绿"],
+"Verde viridian":["Viridian","Vert viridian","Verde viridiano","Verde viridiana","翠绿"],
+"Violeta":["Violet","Violet","Violetto","Violeta","紫"],
+"Violeta dioxazina":["Dioxazine Purple","Violet de dioxazine","Violetto diossazina","Violeta dioxazina","二噁嗪紫"],
+"Óxido amarillo":["Yellow Oxide","Jaune oxyde","Ossido giallo","Óxido amarelo","氧化铁黄"],
+"Paleta completa (genérica)":["Full palette (generic)","Palette complète (générique)","Tavolozza completa (generica)","Paleta completa (genérica)","完整调色板（通用）"],
+"tono":["hue","teinte","tonalità","matiz","仿色"],
+"ultramar":["ultramarine","outremer","oltremare","ultramar","群青"],
+"ftalo":["phthalo","phtalo","ftalo","ftalo","酞菁"],
+"mío":["mine","perso","mio","meu","自备"]
+};
+let LG="es";
+try{LG=localStorage.getItem("mezclas:lang")||""}catch(e){}
+if(!LS.includes(LG)){const n=(navigator.language||"es").slice(0,2).toLowerCase();LG=LS.includes(n)?n:"es"}
+function t(k,v){let s=(S[k]||[k])[LS.indexOf(LG)]||S[k][0];if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s}
+function tw(w){const i=LS.indexOf(LG);return i>0&&TN[w]?TN[w][i-1]:w}
+function tb(b){return b==="Paleta completa (genérica)"?tw(b):b}
+function tn(n){
+  if(LG==="es")return n;
+  const m=String(n).match(/^(.*?)((?: \([^)]*\))*)$/);
+  const suf=(m[2].match(/\(([^)]*)\)/g)||[]).map(p=>{const w=p.slice(1,-1);return" ("+(/^\d+$/.test(w)?w:tw(w))+")"}).join("");
+  return tw(m[1])+suf;
+}
 let P=[
 ["Blanco de titanio (105)","#F4F2EE",1],
 ["Ultramar (504)","#1F2A7A",2.2],
@@ -421,13 +562,13 @@ function run(){
   if(!/^#[0-9a-f]{6}$/i.test(h)){if(/^[0-9a-f]{6}$/i.test(h))h="#"+h;else return;}
   $("pk").value=h;$("hx").value=h;
   $("tg").style.background=h;$("tghex").textContent=h;
-  if(P.length<2){$("recs").textContent="Marca al menos un tubo además del blanco.";openOut();return}
+  if(P.length<2){$("recs").textContent=t("needTube");openOut();return}
   const res=solve(h);cur={brand:ps.brand,hex:h,crop:crop,mix:null,parts:(q=>res[0].parts.map((p,i)=>[P[p[0]][0],q[i]]))(pc(res[0].parts.map(p=>p[1])))};
   $("recs").textContent="";
   res.forEach((r,i)=>{
     const d=document.createElement("section");d.className="rec";
-    const h3=document.createElement("h3");h3.textContent=i?"Alternativa "+i:"Mejor mezcla";
-    const e=document.createElement("small");e.textContent="desvío "+r.e.toFixed(1);h3.appendChild(e);d.appendChild(h3);
+    const h3=document.createElement("h3");h3.textContent=i?t("alt",{n:i}):t("best");
+    const e=document.createElement("small");e.textContent=t("dev")+" "+r.e.toFixed(1);h3.appendChild(e);d.appendChild(h3);
     const bl=document.createElement("div");bl.className="blobs";
     const mx=Math.max(...r.parts.map(p=>p[1])),pr=pc(r.parts.map(p=>p[1]));
     r.parts.forEach((p,pi)=>{
@@ -435,7 +576,7 @@ function run(){
       const sz=38+44*Math.sqrt(p[1]/mx),q=hex2(P[p[0]][1]);
       o.style.width=o.style.height=sz+"px";o.style.background=P[p[0]][1];
       o.style.color=(q[0]*.3+q[1]*.59+q[2]*.11)>150?"#1b1b1b":"#fff";
-      n.textContent=pr[pi]+"%";o.appendChild(n);c.textContent=P[p[0]][0];
+      n.textContent=pr[pi]+"%";o.appendChild(n);c.textContent=tn(P[p[0]][0]);
       f.appendChild(o);f.appendChild(c);bl.appendChild(f);
     });
     d.appendChild(bl);
@@ -485,7 +626,7 @@ function renderLib(){
   const l=$("lst");l.textContent="";$("emp").hidden=lib.length>0;$("ccnt").textContent=lib.length;
   lib.forEach(c=>{
     const k=document.createElement("article");k.className="th";
-    const b=document.createElement("button");b.className="pic";b.setAttribute("aria-label","Abrir "+c.name);
+    const b=document.createElement("button");b.className="pic";b.setAttribute("aria-label",t("open",{n:c.name}));
     if(c.crop){const im=document.createElement("img");im.src=c.crop;im.alt="";b.appendChild(im);}
     const sw=document.createElement("span");sw.className="sw2"+(c.crop?"":" full");
     const a=document.createElement("i");a.style.background=c.hex;
@@ -493,8 +634,8 @@ function renderLib(){
     sw.appendChild(a);sw.appendChild(m);b.appendChild(sw);
     b.onclick=()=>{crop=null;$("hx").value=c.hex;run();scrollTo({top:0,behavior:"smooth"})};
     const n=document.createElement("b");n.textContent=c.name;
-    const d=document.createElement("small");d.textContent=(c.brand?c.brand+": ":"")+c.parts.map((p,i)=>pc(c.parts.map(z=>z[1]))[i]+"% "+String(p[0]).replace(/ \(\d+\)/,"")).join(" + ");
-    const x=document.createElement("button");x.className="del";x.textContent="Borrar";
+    const d=document.createElement("small");d.textContent=(c.brand?tb(c.brand)+": ":"")+c.parts.map((p,i)=>pc(c.parts.map(z=>z[1]))[i]+"% "+tn(String(p[0])).replace(/ \(\d+\)/,"")).join(" + ");
+    const x=document.createElement("button");x.className="del";x.textContent=t("del");
     x.onclick=()=>{lib=lib.filter(z=>z.id!==c.id);persist();renderLib()};
     k.appendChild(b);k.appendChild(n);k.appendChild(d);k.appendChild(x);l.appendChild(k);
   });
@@ -502,7 +643,7 @@ function renderLib(){
 $("sv").onclick=()=>{
   if(!cur)return;
   lib.unshift({id:Date.now(),name:$("nm").value.trim()||"Color "+cur.hex,brand:cur.brand,hex:cur.hex,mix:cur.mix,crop:cur.crop,parts:cur.parts});
-  persist();renderLib();$("nm").value="";$("sv").textContent="Guardado ✓";setTimeout(()=>{$("sv").textContent="Guardar"},1800);
+  persist();renderLib();$("nm").value="";$("sv").textContent=t("saved");setTimeout(()=>{$("sv").textContent=t("save")},1800);
 };
 $("ex").onclick=()=>{
   const a=document.createElement("a");
@@ -577,7 +718,7 @@ function applyPs(){
   P=act.map(x=>[x.n,x.h,x.s]);
   LN=P.map(q=>hex2(q[1]).map(lin).map(v=>Math.log(Math.max(v,.004))));
   const br=$("br");br.textContent="";
-  Object.keys(B).sort((x,y)=>(x.startsWith("Paleta")-y.startsWith("Paleta"))||x.localeCompare(y,"es")).forEach(k=>{const o=document.createElement("option");o.value=o.textContent=k;br.appendChild(o)});
+  Object.keys(B).sort((x,y)=>(x.startsWith("Paleta")-y.startsWith("Paleta"))||x.localeCompare(y,"es")).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=tb(k);br.appendChild(o)});
   br.value=ps.brand;
   const box=$("tl");box.textContent="";
   t.forEach((x,i)=>{
@@ -585,7 +726,7 @@ function applyPs(){
     const c=document.createElement("input");c.type="checkbox";c.checked=i===0||!off.includes(x.n);c.disabled=i===0;
     c.onchange=()=>{const o=(ps.off[ps.brand]||[]).filter(v=>v!==x.n);if(!c.checked)o.push(x.n);ps.off[ps.brand]=o;savePs();applyPs()};
     const d=document.createElement("i");d.style.background=x.h;
-    const n=document.createElement("span");n.textContent=x.n;
+    const n=document.createElement("span");n.textContent=tn(x.n);
     l.appendChild(c);l.appendChild(d);l.appendChild(n);box.appendChild(l);
   });
   $("cnt").textContent=act.length;
@@ -599,7 +740,7 @@ applyPs();
 function pc(a){const t=a.reduce((x,y)=>x+y,0),f=a.map(v=>v*100/t),r=f.map(Math.floor);let d=100-r.reduce((x,y)=>x+y,0);f.map((v,i)=>[v-r[i],i]).sort((x,y)=>y[0]-x[0]).slice(0,d).forEach(z=>r[z[1]]++);return r}
 let big=null,view=null,mode="pick",sel0=null,justC=false;
 function draw(){const w=Math.round(Math.min(900,view.w));cv.width=w;cv.height=Math.max(1,Math.round(view.h*w/view.w));cx.drawImage(big,view.x,view.y,view.w,view.h,0,0,cv.width,cv.height);fit();extract()}
-function setMode(m){mode=m;$("mc").classList.toggle("on",m==="crop");cv.style.touchAction=m==="crop"?"none":"manipulation";$("hint").textContent=m==="crop"?"Arrastra sobre la foto para recortar.":"Toca un color de abajo o toca la foto."}
+function setMode(m){mode=m;$("mc").classList.toggle("on",m==="crop");cv.style.touchAction=m==="crop"?"none":"manipulation";$("hint").textContent=t(m==="crop"?"hintCrop":"hint")}
 function pos(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
 function showSel(a,b){const sx=cv.getBoundingClientRect().width/cv.width,d=$("sel");d.hidden=false;d.style.left=cv.offsetLeft+Math.min(a[0],b[0])*sx+"px";d.style.top=cv.offsetTop+Math.min(a[1],b[1])*sx+"px";d.style.width=Math.abs(a[0]-b[0])*sx+"px";d.style.height=Math.abs(a[1]-b[1])*sx+"px"}
 cv.addEventListener("pointerdown",e=>{if(mode!=="crop"||!big)return;sel0=pos(e);cv.setPointerCapture(e.pointerId);e.preventDefault()});
@@ -654,7 +795,7 @@ function drawPal(){
   const g=$("pg");g.textContent="";
   pal.forEach((c,i)=>{
     const b=document.createElement("button");b.className="pc"+(i===selPal?" sel":"");
-    b.setAttribute("aria-label","Color "+c.hex+", "+c.pct+"% de la foto");
+    b.setAttribute("aria-label",t("palAria",{h:c.hex,p:c.pct}));
     const sw=document.createElement("i");sw.style.background=c.hex;
     const l=document.createElement("span");l.textContent=c.pct+"%";
     b.appendChild(sw);b.appendChild(l);
@@ -749,7 +890,7 @@ function showFix(c){
   const box=$("fres");box.textContent="";box.hidden=false;
   const tg=cur.hex;
   const two=document.createElement("div");two.className="cmp sm";
-  [["Tu mezcla ahora",c],["Objetivo",tg]].forEach(([l,h])=>{
+  [[t("now"),c],[t("target"),tg]].forEach(([l,h])=>{
     const f=document.createElement("figure"),sq=document.createElement("div"),cp=document.createElement("figcaption");
     sq.className="half";sq.style.background=h;cp.textContent=l;f.appendChild(sq);f.appendChild(cp);two.appendChild(f);
   });
@@ -757,12 +898,12 @@ function showFix(c){
   const r=fixMix(c,tg);
   if(r.now<4||!r.res.length){
     const p=document.createElement("p");p.className="m";
-    p.textContent=r.now<4?"¡Ya estás muy cerca del color! No hace falta añadir nada.":"Marca algún tubo más en Mis tubos para poder ajustar.";
+    p.textContent=t(r.now<4?"close":"moreTubes");
     box.appendChild(p);return;
   }
   r.res.forEach((o,i)=>{
-    const h=document.createElement("h4");h.textContent=i?"Otra opción: añade":"Añade a tu mezcla";
-    const sm=document.createElement("small");sm.style.cssText="font:400 .8rem system-ui,sans-serif;color:var(--mut);margin-left:8px";sm.textContent="(% sobre lo que tienes ahora)";h.appendChild(sm);
+    const h=document.createElement("h4");h.textContent=t(i?"other":"addTo");
+    const sm=document.createElement("small");sm.style.cssText="font:400 .8rem system-ui,sans-serif;color:var(--mut);margin-left:8px";sm.textContent=t("pctNow");h.appendChild(sm);
     box.appendChild(h);
     const bl=document.createElement("div");bl.className="blobs";
     const mx=Math.max(...o.add.map(a=>a[1]));
@@ -771,14 +912,29 @@ function showFix(c){
       const q=hex2(a[2]),sz=38+44*Math.sqrt(a[1]/mx);
       ob.style.width=ob.style.height=sz+"px";ob.style.background=a[2];
       ob.style.color=(q[0]*.3+q[1]*.59+q[2]*.11)>150?"#1b1b1b":"#fff";
-      n.textContent=a[1]+"%";ob.appendChild(n);cp.textContent=a[0];f.appendChild(ob);f.appendChild(cp);bl.appendChild(f);
+      n.textContent=a[1]+"%";ob.appendChild(n);cp.textContent=tn(a[0]);f.appendChild(ob);f.appendChild(cp);bl.appendChild(f);
     });
     box.appendChild(bl);
   });
-  const p=document.createElement("p");p.className="m";p.textContent="Mezcla bien, haz otra foto y repite hasta que el color coincida.";box.appendChild(p);
+  const p=document.createElement("p");p.className="m";p.textContent=t("repeat");box.appendChild(p);
 }
 addEventListener("resize",()=>{if(img2)fit2()});
 document.querySelectorAll(".sheet").forEach(sh=>sh.appendChild(document.querySelector(".credit").cloneNode(true)));
+function applyStatic(){
+  document.documentElement.lang=LG==="zh"?"zh-Hans":LG;
+  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=t(e.dataset.t,e.dataset.n?{n:e.dataset.n}:0)});
+  document.querySelectorAll("[data-th]").forEach(e=>{e.innerHTML=t(e.dataset.th)});
+  document.querySelectorAll("[data-tp]").forEach(e=>{e.placeholder=t(e.dataset.tp)});
+  document.querySelectorAll("[data-ta]").forEach(e=>{e.setAttribute("aria-label",t(e.dataset.ta))});
+}
+function setLang(l){
+  LG=l;try{localStorage.setItem("mezclas:lang",l)}catch(e){}
+  applyStatic();setMode(mode);applyPs();renderLib();drawPal();
+  if(img2&&!$("fres").hidden)analyze();
+}
+{const lg=$("lg");LS.forEach((c,i)=>{const o=document.createElement("option");o.value=c;o.textContent=LN_[i];o.title=LF[i];lg.appendChild(o)});lg.value=LG;lg.onchange=()=>setLang(lg.value);}
+setLang(LG);
+
 </script>
 </body>
 </html>
