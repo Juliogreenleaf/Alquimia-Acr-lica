@@ -4,15 +4,27 @@
   "short_name": "Alquimia",
   "description": "Calcula la mezcla de pinturas acrílicas para conseguir el color de una foto.",
   "lang": "es",
+  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
   "background_color": "#DFE2E8",
   "theme_color": "#C9CED6",
   "categories": [
     "art",
     "utilities"
   ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "handle_links": "preferred",
+  "prefer_related_applications": false,
+  "related_applications": [],
   "icons": [
     {
       "src": "icon-192.png",
